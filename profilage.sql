@@ -322,7 +322,7 @@ SELECT MAX(date_debut) AS derniere_location FROM locations;
 
 SELECT id_location, date_debut FROM locations
 WHERE date_fin IS NULL ORDER BY date_debut LIMIT 3;
--- Exemple A18 : id ??? (début ???)
+-- Exemple A18 : id 132 (début 2024-01-05 13:15:00, fin NULL) ; aussi 2348 et 273
 
 -- =====================================================
 -- Q9 : encodage des noms de clients
