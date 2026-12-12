@@ -45,3 +45,16 @@ Statut. Trois valeurs : actif (259), maintenance (26), reforme (15). Aucune vari
 Mode de paiement. Trois valeurs : CB (1031), abonnement (985), especes (984). Aucune variante visible.
 
 Anomalie : A10 (9 vélos avec un type hors référentiel).
+
+## Q6 · Intégrité référentielle
+
+La base n'a aucune clé étrangère, donc rien n'empêche une référence vers une ligne inexistante. Les 4 relations ont été vérifiées avec un LEFT JOIN :
+
+- clients → agences : 7 clients référencent une agence inexistante (ex. client 41, agence 42).
+- velos → agences : 0 orphelin.
+- locations → clients : 11 locations référencent un client inexistant (ex. location 169, client 994).
+- locations → velos : 6 locations référencent un vélo inexistant (ex. location 540, vélo 532).
+
+Aucune de ces clés n'est NULL : ce sont de vraies références cassées, pas des valeurs manquantes.
+
+Anomalies : A11 (7 clients sans agence valide), A12 (11 locations sans client valide) et A13 (6 locations sans vélo valide).

@@ -12,8 +12,8 @@
 | A08 | clients.telephone | conformité | Téléphone contenant des espaces | 30 | id 28 : 07 57 24 24 14 | mineur |
 | A09 | clients.telephone | conformité | Téléphone au format international +33 au lieu de 10 chiffres en 0 | 15 | id 160 : +33648730572 | mineur |
 | A10 | velos.type_velo | conformité | Type de vélo hors référentiel (vtc, VAE, elec) | 9 | id 17 : vtc | majeur |
-| A11 | | | | | | |
-| A12 | | | | | | |
-| A13 | | | | | | |
+| A11 | clients.id_agence | intégrité | Client rattaché à une agence qui n'existe pas | 7 | id 41 : agence 42 | bloquant |
+| A12 | locations.id_client | intégrité | Location rattachée à un client qui n'existe pas | 11 | id 169 : client 994 | bloquant |
+| A13 | locations.id_velo | intégrité | Location rattachée à un vélo qui n'existe pas | 6 | id 540 : vélo 532 | bloquant |
 | A14 | | | | | | |
 | A15 | | | | | | |

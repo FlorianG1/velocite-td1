@@ -19,3 +19,5 @@
 - Q4 : 12 emails invalides (A06), 8 avec espaces (A07) ; téléphones : 30 avec espaces (A08), 15 en +33 (A09), 455 conformes.
 
 - Q5 : 9 vélos avec un type hors référentiel (vtc 6, VAE 2, elec 1) → A10. statut et mode_paiement : 3 valeurs cohérentes chacun, pas d'anomalie.
+
+- Q6 : orphelins : clients→agences 7 (A11), locations→clients 11 (A12), locations→velos 6 (A13), velos→agences 0. Aucune clé étrangère NULL.

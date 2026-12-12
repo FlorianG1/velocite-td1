@@ -184,3 +184,62 @@ WHERE type_velo IS NULL
    OR type_velo NOT IN ('classique', 'electrique', 'cargo')
 LIMIT 5;
 -- Exemple A10 : id 17 (vtc) ; aussi 35 (VAE), 63 (vtc), 83 (elec), 107 (vtc)
+
+-- =====================================================
+-- Q6 : intégrité référentielle (aucune clé étrangère dans la base)
+-- =====================================================
+-- clients -> agences
+SELECT COUNT(*) AS nb_orphelins
+FROM clients c
+LEFT JOIN agences a ON a.id_agence = c.id_agence
+WHERE c.id_agence IS NOT NULL AND a.id_agence IS NULL;
+-- Résultat : 7
+
+-- velos -> agences
+SELECT COUNT(*) AS nb_orphelins
+FROM velos v
+LEFT JOIN agences a ON a.id_agence = v.id_agence
+WHERE v.id_agence IS NOT NULL AND a.id_agence IS NULL;
+-- Résultat : 0
+
+-- locations -> clients
+SELECT COUNT(*) AS nb_orphelins
+FROM locations l
+LEFT JOIN clients c ON c.id_client = l.id_client
+WHERE l.id_client IS NOT NULL AND c.id_client IS NULL;
+-- Résultat : 11
+
+-- locations -> velos
+SELECT COUNT(*) AS nb_orphelins
+FROM locations l
+LEFT JOIN velos v ON v.id_velo = l.id_velo
+WHERE l.id_velo IS NOT NULL AND v.id_velo IS NULL;
+-- Résultat : 6
+
+-- Exemples
+SELECT id_client, nom, id_agence FROM clients c
+WHERE id_agence IS NOT NULL
+  AND NOT EXISTS (SELECT 1 FROM agences a WHERE a.id_agence = c.id_agence)
+LIMIT 3;
+-- Exemple A11 : id_client = 41 (id_agence = 42) ; aussi 46 (42) et 159 (99)
+
+SELECT l.id_location, l.id_client
+FROM locations l
+LEFT JOIN clients c ON c.id_client = l.id_client
+WHERE l.id_client IS NOT NULL AND c.id_client IS NULL
+LIMIT 3;
+-- Exemple A12 : id_location = 169 (id_client = 994) ; aussi 455 (930) et 900 (978)
+
+SELECT l.id_location, l.id_velo
+FROM locations l
+LEFT JOIN velos v ON v.id_velo = l.id_velo
+WHERE l.id_velo IS NOT NULL AND v.id_velo IS NULL
+LIMIT 3;
+-- Exemple A13 : id_location = 540 (id_velo = 532) ; aussi 823 (542) et 886 (569)
+
+-- Clés étrangères NULL
+SELECT SUM(id_client IS NULL) AS loc_client_null, SUM(id_velo IS NULL) AS loc_velo_null
+FROM locations;
+-- Résultat : 0 et 0
+SELECT SUM(id_agence IS NULL) AS velo_agence_null FROM velos;
+-- Résultat : 0
