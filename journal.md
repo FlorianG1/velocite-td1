@@ -27,3 +27,5 @@
 - Q8 : 20 locations sans fin ni montant, démarrées entre 2024-01-05 et 2025-11-10 alors que la dernière location de la base date du 2025-12-30 : jamais clôturées → A18. 5 locations terminées sans montant → A17.
 
 - Q9 : 10 noms mal encodés (mojibake UTF-8 lu en Latin-1, ex. FrÃ©dÃ©rique) → A19. Seul le champ nom est touché.
+
+- Q10 : 3 naissances avant 1900 (A20), 3 naissances dans le futur (A21), 4 numéros de série en double (A22). Erreur de copier-coller (mot « sql » collé dans une requête) corrigée.

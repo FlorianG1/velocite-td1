@@ -84,3 +84,11 @@ Anomalies : A17 (5 locations terminées sans montant) et A18 (20 locations jamai
 Ces séquences viennent d'un texte encodé en UTF-8 puis relu comme du Latin-1 (mojibake) : un caractère accentué occupe 2 octets en UTF-8, et chacun est affiché comme un caractère distinct. Cela se produit typiquement lors d'un import CSV avec le mauvais encodage.
 
 Anomalie : A19 (10 clients avec un nom mal encodé).
+
+## Q10 · Vraisemblance
+
+Dates de naissance. Les 500 dates sont au format AAAA-MM-JJ. 3 clients sont nés avant 1900 (ex. client 26 : 1875-07-04, soit plus de 150 ans). 3 autres ont une date de naissance dans le futur par rapport à l'extraction du 30/12/2025 (ex. client 51 : 2030-01-15, client 236 : 2045-02-28) : ces dates sont impossibles. Aucun client n'a une date plausible correspondant à un âge inférieur à 16 ans.
+
+Numéros de série. Ils ne sont pas uniques : 4 numéros apparaissent chacun sur 2 vélos (ex. VC-2018-00188, porté par les vélos 56 et 188), soit 8 vélos concernés. Aucun n'est NULL. Un numéro de série devrait identifier un vélo de façon unique.
+
+Anomalies : A20 (3 naissances avant 1900), A21 (3 naissances dans le futur) et A22 (4 numéros de série en double).

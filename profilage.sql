@@ -338,3 +338,45 @@ SELECT COUNT(*) AS nb_clients_mal_encodes
 FROM clients
 WHERE nom LIKE '%Ã%' OR prenom LIKE '%Ã%';
 -- Résultat : 10
+
+-- =====================================================
+-- Q10 : vraisemblance
+-- =====================================================
+SELECT CASE
+  WHEN date_naissance LIKE '____-__-__' THEN 'AAAA-MM-JJ'
+  WHEN date_naissance LIKE '__/__/____' THEN 'JJ/MM/AAAA'
+  WHEN date_naissance IS NULL THEN 'NULL'
+  ELSE 'autre' END AS format_date, COUNT(*) AS nb
+FROM clients
+GROUP BY 1;
+-- Résultat : AAAA-MM-JJ = 500 (format homogène, comparaisons de texte fiables)
+
+SELECT COUNT(*) AS nb_avant_1900
+FROM clients
+WHERE date_naissance < '1900-01-01';
+-- Résultat : 3
+
+SELECT COUNT(*) AS nb_moins_de_16_ans
+FROM clients
+WHERE date_naissance > '2009-12-30';
+-- Résultat : 3 (ce sont toutes des dates dans le futur)
+
+SELECT id_client, date_naissance
+FROM clients
+WHERE date_naissance < '1900-01-01' OR date_naissance > '2009-12-30'
+ORDER BY date_naissance
+LIMIT 6;
+-- Exemple A20 : id 26 (1875-07-04) ; aussi 188 (1890-03-12) et 192 (1899-12-31)
+-- Exemple A21 : id 51 (2030-01-15) ; aussi 221 (2031-06-01) et 236 (2045-02-28)
+
+SELECT numero_serie, COUNT(*) AS nb
+FROM velos
+GROUP BY numero_serie
+HAVING COUNT(*) > 1;
+-- Résultat : 4 numéros en double (VC-2018-00188, VC-2018-00090, VC-2022-00200, VC-2022-00137), 2 vélos chacun
+
+SELECT SUM(numero_serie IS NULL) AS serie_null FROM velos;
+-- Résultat : 0
+
+-- Exemple A22 : VC-2018-00188 porté par les vélos id 56 et 188
+-- Autres doublons : VC-2018-00090 (90, 214), VC-2022-00137 (137, 207), VC-2022-00200 (106, 200)

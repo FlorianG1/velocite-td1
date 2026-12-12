@@ -21,3 +21,6 @@
 | A17 | locations.montant | complétude | Location terminée (date_fin renseignée) sans montant | 5 | id 1689 : fin 2024-05-10, montant NULL | majeur |
 | A18 | locations.date_fin | cohérence | Location jamais clôturée : sans date de fin ni montant, ouverte depuis plus de 50 jours à la date d'extraction | 20 | id ??? : début ???, fin NULL | majeur |
 | A18 | locations.date_fin | cohérence | Location jamais clôturée : sans date de fin ni montant, ouverte depuis plus de 50 jours à la date d'extraction | 20 | id 132 : début 2024-01-05, fin NULL | majeur |
+| A20 | clients.date_naissance | validité | Date de naissance antérieure à 1900 (âge impossible) | 3 | id 26 : 1875-07-04 | majeur |
+| A21 | clients.date_naissance | validité | Date de naissance dans le futur | 3 | id 51 : 2030-01-15 | majeur |
+| A22 | velos.numero_serie | unicité | Numéro de série porté par plusieurs vélos | 4 | VC-2018-00188 : vélos id 56 et 188 | majeur |
