@@ -11,7 +11,7 @@
 | A07 | clients.email | validité | Email avec espaces parasites en fin de valeur | 8 | id 9 : raymond.toussaint9@laposte.net (+ espaces) | mineur |
 | A08 | clients.telephone | conformité | Téléphone contenant des espaces | 30 | id 28 : 07 57 24 24 14 | mineur |
 | A09 | clients.telephone | conformité | Téléphone au format international +33 au lieu de 10 chiffres en 0 | 15 | id 160 : +33648730572 | mineur |
-| A10 | | | | | | |
+| A10 | velos.type_velo | conformité | Type de vélo hors référentiel (vtc, VAE, elec) | 9 | id 17 : vtc | majeur |
 | A11 | | | | | | |
 | A12 | | | | | | |
 | A13 | | | | | | |

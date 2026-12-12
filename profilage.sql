@@ -150,3 +150,37 @@ FROM clients
 WHERE telephone LIKE '% %'
 LIMIT 3;
 -- Exemple A08 : id 28 (07 57 24 24 14) ; aussi 47 et 74
+
+-- =====================================================
+-- Q5 : référentiels (velos.type_velo, velos.statut, locations.mode_paiement)
+-- =====================================================
+SELECT type_velo, COUNT(*) AS nb
+FROM velos
+GROUP BY type_velo
+ORDER BY nb DESC;
+-- Résultat : classique 154, electrique 112, cargo 25, vtc 6, VAE 2, elec 1
+
+SELECT statut, COUNT(*) AS nb
+FROM velos
+GROUP BY statut
+ORDER BY nb DESC;
+-- Résultat : actif 259, maintenance 26, reforme 15 (3 valeurs, pas d'anomalie visible)
+
+SELECT mode_paiement, COUNT(*) AS nb
+FROM locations
+GROUP BY mode_paiement
+ORDER BY nb DESC;
+-- Résultat : CB 1031, abonnement 985, especes 984 (3 valeurs, pas d'anomalie visible)
+
+SELECT COUNT(*) AS nb_hors_referentiel
+FROM velos
+WHERE type_velo IS NULL
+   OR type_velo NOT IN ('classique', 'electrique', 'cargo');
+-- Résultat : 9 (vtc 6, VAE 2, elec 1)
+
+SELECT id_velo, type_velo
+FROM velos
+WHERE type_velo IS NULL
+   OR type_velo NOT IN ('classique', 'electrique', 'cargo')
+LIMIT 5;
+-- Exemple A10 : id 17 (vtc) ; aussi 35 (VAE), 63 (vtc), 83 (elec), 107 (vtc)

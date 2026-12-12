@@ -35,3 +35,13 @@ Emails. 12 emails n'ont pas la structure minimale x@y.z : certains n'ont pas d'e
 Téléphones. Sur 500 clients, 455 respectent le format attendu (10 chiffres commençant par 0). Les 45 autres se répartissent en 30 numéros avec des espaces (ex. 07 57 24 24 14) et 15 au format international +33... (ex. +33648730572).
 
 Anomalies : A06 (12 emails sans structure valide), A07 (8 emails avec espaces), A08 (30 téléphones avec espaces) et A09 (15 téléphones en +33).
+
+## Q5 · Référentiels
+
+Type de vélo. Valeurs rencontrées : classique (154), electrique (112), cargo (25), vtc (6), VAE (2) et elec (1). Trois valeurs sont hors du référentiel officiel (classique, electrique, cargo) : vtc, VAE et elec, soit 9 vélos. VAE (vélo à assistance électrique) et elec sont des variantes de electrique. vtc n'a pas d'équivalent évident dans le référentiel.
+
+Statut. Trois valeurs : actif (259), maintenance (26), reforme (15). Aucune variante visible.
+
+Mode de paiement. Trois valeurs : CB (1031), abonnement (985), especes (984). Aucune variante visible.
+
+Anomalie : A10 (9 vélos avec un type hors référentiel).

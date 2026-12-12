@@ -17,3 +17,5 @@
 - Q3 : emails uniques en comparaison stricte, mais 15 doublons à la casse près (30 clients, même nom/prénom) → A05. Erreur MySQL 1055 (only_full_group_by) corrigée avec une jointure sur sous-requête.
 
 - Q4 : 12 emails invalides (A06), 8 avec espaces (A07) ; téléphones : 30 avec espaces (A08), 15 en +33 (A09), 455 conformes.
+
+- Q5 : 9 vélos avec un type hors référentiel (vtc 6, VAE 2, elec 1) → A10. statut et mode_paiement : 3 valeurs cohérentes chacun, pas d'anomalie.
