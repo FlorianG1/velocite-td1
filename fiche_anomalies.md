@@ -7,10 +7,10 @@
 | A03 | clients.date_inscription | conformité | Date au format JJ/MM/AAAA au lieu de AAAA-MM-JJ | 40 | id 13 : 28/02/2023 | majeur |
 | A04 | clients.date_inscription | conformité | Date au format AAAAMMJJ, sans séparateur | 10 | id 5 : 20180925 | majeur |
 | A05 | clients.email | unicité | Même email en double, à la casse près | 15 | id 455 et 499 : agnes.barbe455@free.fr / AGNES.BARBE455@FREE.FR | majeur |
-| A06 | | | | | | |
-| A07 | | | | | | |
-| A08 | | | | | | |
-| A09 | | | | | | |
+| A06 | clients.email | validité  | Email sans structure minimale x@y.z (@ ou extension manquants) | 12  | id 185 : lucie.guerin185@gmail | majeur |
+| A07 | clients.email | validité | Email avec espaces parasites en fin de valeur | 8 | id 9 : raymond.toussaint9@laposte.net (+ espaces) | mineur |
+| A08 | clients.telephone | conformité | Téléphone contenant des espaces | 30 | id 28 : 07 57 24 24 14 | mineur |
+| A09 | clients.telephone | conformité | Téléphone au format international +33 au lieu de 10 chiffres en 0 | 15 | id 160 : +33648730572 | mineur |
 | A10 | | | | | | |
 | A11 | | | | | | |
 | A12 | | | | | | |

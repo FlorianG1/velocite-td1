@@ -95,3 +95,58 @@ WHERE LOWER(TRIM(email)) IN (
   ) d
 );
 -- Résultat : avec_espaces = 0 sur 30 (seule la casse diffère)
+
+-- =====================================================
+-- Q4 : validité de l'email et du téléphone (500 clients)
+-- =====================================================
+-- Emails sans structure minimale x@y.z
+SELECT COUNT(*) AS nb_emails_invalides
+FROM clients
+WHERE email NOT LIKE '%_@_%._%';
+-- Résultat : 12
+
+SELECT id_client, email
+FROM clients
+WHERE email NOT LIKE '%_@_%._%'
+LIMIT 3;
+-- Exemples A06 : id 185 (lucie.guerin185@gmail), 212 (catherine.desousa212.free.fr), 215 (virginie.lejeune215@free)
+
+-- Emails avec espaces parasites
+SELECT COUNT(*) AS nb_emails_espaces
+FROM clients
+WHERE LENGTH(email) <> LENGTH(TRIM(email));
+-- Résultat : 8
+
+SELECT id_client, CONCAT('[', email, ']') AS email_entre_crochets
+FROM clients
+WHERE LENGTH(email) <> LENGTH(TRIM(email))
+LIMIT 3;
+-- Exemples A07 : id 9, 44, 107 (espaces en fin de valeur)
+
+-- Formats de téléphone (attendu : 10 chiffres commençant par 0)
+SELECT CASE
+  WHEN telephone REGEXP '^0[0-9]{9}$' THEN 'OK : 10 chiffres'
+  WHEN telephone LIKE '+33%' THEN 'commence par +33'
+  WHEN telephone LIKE '% %' THEN 'contient des espaces'
+  WHEN telephone LIKE '%.%' THEN 'contient des points'
+  WHEN telephone LIKE '%-%' THEN 'contient des tirets'
+  WHEN LENGTH(telephone) <> 10 THEN 'longueur différente de 10'
+  ELSE 'autre' END AS format_tel,
+  COUNT(*) AS nb
+FROM clients
+GROUP BY 1
+ORDER BY nb DESC;
+-- Résultat : OK = 455, avec espaces = 30, +33 = 15
+
+SELECT id_client, telephone
+FROM clients
+WHERE telephone NOT REGEXP '^0[0-9]{9}$'
+ORDER BY LENGTH(telephone), telephone
+LIMIT 15;
+-- Exemples A09 : id 160 (+33648730572), 4 (+33648982372), 233 (+33657594462)
+
+SELECT id_client, telephone
+FROM clients
+WHERE telephone LIKE '% %'
+LIMIT 3;
+-- Exemple A08 : id 28 (07 57 24 24 14) ; aussi 47 et 74

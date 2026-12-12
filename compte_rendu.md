@@ -27,3 +27,11 @@ Dans chaque paire, le nom et le prénom sont identiques et seule la casse de l'e
 Une comparaison stricte ne suffit donc pas : il faut normaliser l'email avant de tester l'unicité.
 
 Anomalie : A05 (15 doublons masqués par la casse).
+
+## Q4 · Validité de l'email et du téléphone
+
+Emails. 12 emails n'ont pas la structure minimale x@y.z : certains n'ont pas d'extension (lucie.guerin185@gmail, virginie.lejeune215@free), d'autres pas de @ (catherine.desousa212.free.fr). 8 emails contiennent des espaces parasites en fin de valeur (ex. client 9).
+
+Téléphones. Sur 500 clients, 455 respectent le format attendu (10 chiffres commençant par 0). Les 45 autres se répartissent en 30 numéros avec des espaces (ex. 07 57 24 24 14) et 15 au format international +33... (ex. +33648730572).
+
+Anomalies : A06 (12 emails sans structure valide), A07 (8 emails avec espaces), A08 (30 téléphones avec espaces) et A09 (15 téléphones en +33).
