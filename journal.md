@@ -29,3 +29,5 @@
 - Q9 : 10 noms mal encodés (mojibake UTF-8 lu en Latin-1, ex. FrÃ©dÃ©rique) → A19. Seul le champ nom est touché.
 
 - Q10 : 3 naissances avant 1900 (A20), 3 naissances dans le futur (A21), 4 numéros de série en double (A22). Erreur de copier-coller (mot « sql » collé dans une requête) corrigée.
+
+- Partie 2.1 : script lancé sur la base legacy. CLI_NOM_MANQUANT = 5 (A01), LOC_CLIENT_ORPHELIN = 11 (A12). Code retour = 1 (règles KO). Rapport généré dans reports/rapport_qualite.md.

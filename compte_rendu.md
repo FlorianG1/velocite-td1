@@ -92,3 +92,7 @@ Dates de naissance. Les 500 dates sont au format AAAA-MM-JJ. 3 clients sont nés
 Numéros de série. Ils ne sont pas uniques : 4 numéros apparaissent chacun sur 2 vélos (ex. VC-2018-00188, porté par les vélos 56 et 188), soit 8 vélos concernés. Aucun n'est NULL. Un numéro de série devrait identifier un vélo de façon unique.
 
 Anomalies : A20 (3 naissances avant 1900), A21 (3 naissances dans le futur) et A22 (4 numéros de série en double).
+
+## Partie 2.1 · Règles fournies
+
+Le script exécute les 2 règles fournies sur la base legacy : CLI_NOM_MANQUANT (majeur) trouve 5 anomalies et LOC_CLIENT_ORPHELIN (bloquant) en trouve 11. Ces nombres correspondent à A01 et A12 de la fiche d'anomalies. Le code retour vaut 1 : au moins une règle est en échec, dont une bloquante. Ce code non nul permet d'arrêter automatiquement une migration à blanc tant que la qualité n'est pas satisfaisante.
