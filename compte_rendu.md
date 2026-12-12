@@ -17,3 +17,13 @@ Les 500 dates sont stockées en texte et suivent trois formats : 450 en AAAA-MM-
 Une longueur de 10 caractères ne suffit pas pour conclure : les 490 valeurs de 10 caractères mélangent AAAA-MM-JJ (450) et JJ/MM/AAAA (40). Seul un motif LIKE permet de distinguer les formats.
 
 Anomalies : A03 (JJ/MM/AAAA, 40 clients, ex. id 13) et A04 (AAAAMMJJ, 10 clients, ex. id 5).
+
+## Q3 · Unicité de l'email
+
+Une comparaison stricte (GROUP BY email) ne trouve aucun doublon. En ignorant la casse et les espaces (LOWER(TRIM(email))), 15 adresses apparaissent chacune 2 fois, soit 30 clients concernés.
+
+Dans chaque paire, le nom et le prénom sont identiques et seule la casse de l'email change (ex. agnes.barbe455@free.fr et AGNES.BARBE455@FREE.FR, clients 455 et 499, Agnès Barbe). Il s'agit probablement de la même personne saisie deux fois. Aucun espace parasite n'est en cause.
+
+Une comparaison stricte ne suffit donc pas : il faut normaliser l'email avant de tester l'unicité.
+
+Anomalie : A05 (15 doublons masqués par la casse).

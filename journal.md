@@ -13,3 +13,5 @@
 - Q1 : 5 noms NULL (A01), 4 prénoms vides (A02). Autres colonnes complètes.
 
 - Q2 : dates d'inscription en 3 formats (450 AAAA-MM-JJ, 40 JJ/MM/AAAA, 10 AAAAMMJJ) → A03, A04.
+
+- Q3 : emails uniques en comparaison stricte, mais 15 doublons à la casse près (30 clients, même nom/prénom) → A05. Erreur MySQL 1055 (only_full_group_by) corrigée avec une jointure sur sous-requête.

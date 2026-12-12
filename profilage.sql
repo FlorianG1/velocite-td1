@@ -55,3 +55,43 @@ WHERE date_inscription NOT LIKE '____-__-__' LIMIT 10;
 
 SELECT COUNT(*) FROM clients WHERE date_inscription LIKE '________';
 -- Résultat obtenu : 10
+
+-- =====================================================
+-- Q3 : unicité de l'email (500 clients)
+-- =====================================================
+-- Comparaison stricte
+SELECT email, COUNT(*) AS nb
+FROM clients
+GROUP BY email
+HAVING COUNT(*) > 1;
+-- Résultat : aucun doublon (0)
+
+-- Comparaison sans casse ni espaces
+SELECT LOWER(TRIM(email)) AS email_normalise, COUNT(*) AS nb
+FROM clients
+GROUP BY LOWER(TRIM(email))
+HAVING COUNT(*) > 1;
+-- Résultat : 15 emails en double, chacun présent 2 fois (30 clients)
+
+-- Clients concernés (version qui passe avec only_full_group_by)
+SELECT c.id_client, c.nom, c.prenom, c.email
+FROM clients c
+JOIN (
+  SELECT LOWER(TRIM(email)) AS e
+  FROM clients
+  GROUP BY e
+  HAVING COUNT(*) > 1
+) d ON LOWER(TRIM(c.email)) = d.e
+ORDER BY d.e, c.id_client;
+-- Résultat : 30 lignes, par paires de même nom et prénom, emails en minuscules/MAJUSCULES
+-- Exemple A05 : id_client = 455 (agnes.barbe455@free.fr) et 499 (AGNES.BARBE455@FREE.FR)
+
+-- Cause : casse ou espaces ?
+SELECT SUM(LENGTH(email) <> LENGTH(TRIM(email))) AS avec_espaces, COUNT(*) AS total
+FROM clients
+WHERE LOWER(TRIM(email)) IN (
+  SELECT e FROM (
+    SELECT LOWER(TRIM(email)) AS e FROM clients GROUP BY e HAVING COUNT(*) > 1
+  ) d
+);
+-- Résultat : avec_espaces = 0 sur 30 (seule la casse diffère)
