@@ -59,10 +59,20 @@ Aucune de ces clés n'est NULL : ce sont de vraies références cassées, pas de
 
 Anomalies : A11 (7 clients sans agence valide), A12 (11 locations sans client valide) et A13 (6 locations sans vélo valide).
 
-Q7 · Cohérence et validité des locations
+## Q7 · Cohérence et validité des locations
 
 Cohérence des dates. Les dates de début et de fin ont toutes le même format (AAAA-MM-JJ hh:mm:ss), la comparaison est donc fiable. 8 locations se terminent avant d'avoir commencé (ex. location 425 : début le 29/05/2025, fin le 27/05/2025).
 
 Montants. Le minimum est -34.12 €, le maximum 9999.99 € et la moyenne 25.86 €. Ces valeurs sont suspectes : un montant de location ne peut pas être négatif, et 9999.99 ressemble à une valeur saisie par défaut, qui tire la moyenne vers le haut. On compte 7 montants négatifs (ex. location 1977 : -34.12) et 3 montants supérieurs à 500 € (ex. location 2562 : 9999.99, puis 4800.00 et 1250.00).
 
 Anomalies : A14 (8 locations avec une fin avant le début), A15 (7 montants négatifs) et A16 (3 montants supérieurs à 500 €).
+
+## Q8 · Locations sans date de fin
+
+20 locations n'ont pas de date de fin, et ces 20 locations n'ont pas non plus de montant. Ce cas serait normal pour une location en cours, où la fin et le montant sont renseignés à la restitution du vélo. Mais la dernière location de la base date du 30/12/2025 (date approximative de l'extraction) et la plus récente des 20 a démarré le 10/11/2025, la plus ancienne le 05/01/2024. Aucune n'est donc vraisemblablement en cours : ce sont des locations jamais clôturées.
+
+Par ailleurs, 5 locations ont une date de fin mais pas de montant (ex. location 1689, terminée le 10/05/2024). Là aussi c'est une anomalie, car la location est terminée et devrait avoir été facturée.
+
+Pour la migration : si la cible impose NOT NULL sur date_fin ou montant, ces 25 locations seraient rejetées. Elles doivent être corrigées (clôture, calcul du montant) ou explicitement conservées comme cas particuliers avant la migration.
+
+Anomalies : A17 (5 locations terminées sans montant) et A18 (20 locations jamais clôturées).

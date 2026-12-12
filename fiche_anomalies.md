@@ -18,3 +18,5 @@
 | A14 | locations.date_fin | cohérence | Location qui se termine avant d'avoir commencé (date_fin < date_debut) | 8 | id 425 : début 2025-05-29, fin 2025-05-27 | majeur |
 | A15 | locations.montant | validité | Montant négatif | 7 | id 1977 : -34.12 | majeur |
 | A16 | locations.montant | validité | Montant supérieur à 500 € | 3 | id 2562 : 9999.99 | majeur |
+| A17 | locations.montant | complétude | Location terminée (date_fin renseignée) sans montant | 5 | id 1689 : fin 2024-05-10, montant NULL | majeur |
+| A18 | locations.date_fin | cohérence | Location jamais clôturée : sans date de fin ni montant, ouverte depuis plus de 50 jours à la date d'extraction | 20 | id ??? : début ???, fin NULL | majeur |

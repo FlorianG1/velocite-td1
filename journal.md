@@ -23,3 +23,5 @@
 - Q6 : orphelins : clients→agences 7 (A11), locations→clients 11 (A12), locations→velos 6 (A13), velos→agences 0. Aucune clé étrangère NULL.
 
 - Q7 : dates homogènes (19 caractères) ; 8 locations finissent avant de commencer (A14) ; montants : 7 négatifs (A15), 3 supérieurs à 500 dont un max à 9999.99 (A16).
+
+- Q8 : 20 locations sans fin ni montant, démarrées entre 2024-01-05 et 2025-11-10 alors que la dernière location de la base date du 2025-12-30 : jamais clôturées → A18. 5 locations terminées sans montant → A17.

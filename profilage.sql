@@ -287,3 +287,39 @@ LIMIT 6;
 
 SELECT id_location, montant
 FROM
+
+-- =====================================================
+-- Q8 : locations sans date de fin
+-- =====================================================
+SELECT COUNT(*) AS nb_sans_fin
+FROM locations
+WHERE date_fin IS NULL;
+-- Résultat : 20
+
+SELECT COUNT(*) AS nb_sans_fin_sans_montant
+FROM locations
+WHERE date_fin IS NULL AND montant IS NULL;
+-- Résultat : 20 (toutes les locations sans fin n'ont pas non plus de montant)
+
+SELECT COUNT(*) AS nb_terminees_sans_montant
+FROM locations
+WHERE date_fin IS NOT NULL AND montant IS NULL;
+-- Résultat : 5
+
+SELECT id_location, date_debut, date_fin, montant
+FROM locations
+WHERE date_fin IS NOT NULL AND montant IS NULL
+LIMIT 3;
+-- Exemple A17 : id 1689 (2024-05-10 11:15 -> 16:32, montant NULL) ; aussi 1836 et 2541
+
+SELECT MIN(date_debut) AS plus_ancienne, MAX(date_debut) AS plus_recente
+FROM locations
+WHERE date_fin IS NULL;
+-- Résultat : 2024-01-05 13:15:00 -> 2025-11-10 13:45:00
+
+SELECT MAX(date_debut) AS derniere_location FROM locations;
+-- Résultat : 2025-12-30 18:30:00 (date approximative de l'extraction)
+
+SELECT id_location, date_debut FROM locations
+WHERE date_fin IS NULL ORDER BY date_debut LIMIT 3;
+-- Exemple A18 : id ??? (début ???)
