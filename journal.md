@@ -11,3 +11,5 @@
 
 ## Partie 1
 - Q1 : 5 noms NULL (A01), 4 prénoms vides (A02). Autres colonnes complètes.
+
+- Q2 : dates d'inscription en 3 formats (450 AAAA-MM-JJ, 40 JJ/MM/AAAA, 10 AAAAMMJJ) → A03, A04.

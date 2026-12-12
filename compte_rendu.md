@@ -10,3 +10,10 @@ NULL et vide ne sont pas la même chose : NULL signifie qu'aucune valeur n'est e
 
 Anomalies : A01 (nom NULL, 5 clients, ex. id 88) et A02 (prénom vide, 4 clients, ex. id 45).
 
+## Q2 · Format des dates d'inscription
+
+Les 500 dates sont stockées en texte et suivent trois formats : 450 en AAAA-MM-JJ, 40 en JJ/MM/AAAA (ex. 28/02/2023) et 10 en AAAAMMJJ sans séparateur (ex. 20180925).
+
+Une longueur de 10 caractères ne suffit pas pour conclure : les 490 valeurs de 10 caractères mélangent AAAA-MM-JJ (450) et JJ/MM/AAAA (40). Seul un motif LIKE permet de distinguer les formats.
+
+Anomalies : A03 (JJ/MM/AAAA, 40 clients, ex. id 13) et A04 (AAAAMMJJ, 10 clients, ex. id 5).

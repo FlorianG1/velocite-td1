@@ -26,3 +26,32 @@ SELECT id_client, nom, prenom FROM clients WHERE nom IS NULL LIMIT 3;
 
 SELECT id_client, nom, prenom FROM clients WHERE prenom = '' LIMIT 3;
 -- Exemple A02 : id_client = 45 (prénom vide) ; aussi 270 et 344
+
+-- =====================================================
+-- Q2 : format des dates d'inscription (500 lignes)
+-- =====================================================
+SELECT LENGTH(date_inscription) AS longueur, COUNT(*) AS nb
+FROM clients
+GROUP BY LENGTH(date_inscription);
+-- Résultat : longueur 10 = 490, longueur 8 = 10
+
+SELECT CASE
+  WHEN date_inscription LIKE '____-__-__' THEN 'AAAA-MM-JJ'
+  WHEN date_inscription LIKE '__/__/____' THEN 'JJ/MM/AAAA'
+  WHEN date_inscription LIKE '__-__-____' THEN 'JJ-MM-AAAA'
+  WHEN date_inscription LIKE '____/__/__' THEN 'AAAA/MM/JJ'
+  WHEN date_inscription IS NULL THEN 'NULL'
+  ELSE 'autre' END AS format_date,
+  COUNT(*) AS nb
+FROM clients
+GROUP BY 1
+ORDER BY nb DESC;
+-- Résultat : AAAA-MM-JJ = 450, JJ/MM/AAAA = 40, autre = 10
+
+SELECT id_client, date_inscription FROM clients
+WHERE date_inscription NOT LIKE '____-__-__' LIMIT 10;
+-- Exemple A03 : id_client = 13 (28/02/2023) ; aussi 18 et 21
+-- Exemple A04 : id_client = 5 (20180925) ; aussi 35
+
+SELECT COUNT(*) FROM clients WHERE date_inscription LIKE '________';
+-- Résultat obtenu : 10
