@@ -21,3 +21,5 @@
 - Q5 : 9 vélos avec un type hors référentiel (vtc 6, VAE 2, elec 1) → A10. statut et mode_paiement : 3 valeurs cohérentes chacun, pas d'anomalie.
 
 - Q6 : orphelins : clients→agences 7 (A11), locations→clients 11 (A12), locations→velos 6 (A13), velos→agences 0. Aucune clé étrangère NULL.
+
+- Q7 : dates homogènes (19 caractères) ; 8 locations finissent avant de commencer (A14) ; montants : 7 négatifs (A15), 3 supérieurs à 500 dont un max à 9999.99 (A16).

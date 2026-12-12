@@ -15,5 +15,6 @@
 | A11 | clients.id_agence | intégrité | Client rattaché à une agence qui n'existe pas | 7 | id 41 : agence 42 | bloquant |
 | A12 | locations.id_client | intégrité | Location rattachée à un client qui n'existe pas | 11 | id 169 : client 994 | bloquant |
 | A13 | locations.id_velo | intégrité | Location rattachée à un vélo qui n'existe pas | 6 | id 540 : vélo 532 | bloquant |
-| A14 | | | | | | |
-| A15 | | | | | | |
+| A14 | locations.date_fin | cohérence | Location qui se termine avant d'avoir commencé (date_fin < date_debut) | 8 | id 425 : début 2025-05-29, fin 2025-05-27 | majeur |
+| A15 | locations.montant | validité | Montant négatif | 7 | id 1977 : -34.12 | majeur |
+| A16 | locations.montant | validité | Montant supérieur à 500 € | 3 | id 2562 : 9999.99 | majeur |

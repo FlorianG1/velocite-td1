@@ -243,3 +243,47 @@ FROM locations;
 -- Résultat : 0 et 0
 SELECT SUM(id_agence IS NULL) AS velo_agence_null FROM velos;
 -- Résultat : 0
+
+-- =====================================================
+-- Q7 : cohérence et validité des locations (3000 lignes)
+-- =====================================================
+SELECT id_location, date_debut, date_fin
+FROM locations
+LIMIT 10;
+-- Résultat : dates au format AAAA-MM-JJ hh:mm:ss
+
+SELECT LENGTH(date_debut) AS longueur_debut, LENGTH(date_fin) AS longueur_fin, COUNT(*) AS nb
+FROM locations
+GROUP BY 1, 2
+ORDER BY nb DESC;
+-- Résultat : 19/19 = 2980, 19/NULL = 20 (format homogène, la comparaison de texte est fiable)
+
+SELECT COUNT(*) AS nb_fin_avant_debut
+FROM locations
+WHERE date_fin IS NOT NULL AND date_fin < date_debut;
+-- Résultat : 8
+
+SELECT id_location, date_debut, date_fin
+FROM locations
+WHERE date_fin IS NOT NULL AND date_fin < date_debut
+LIMIT 3;
+-- Exemple A14 : id 425 (début 2025-05-29 08:30:00, fin 2025-05-27 10:30:00) ; aussi 1238 et 1572
+
+SELECT MIN(montant) AS minimum, MAX(montant) AS maximum, ROUND(AVG(montant), 2) AS moyenne
+FROM locations;
+-- Résultat : min = -34.12, max = 9999.99, moyenne = 25.86
+
+SELECT SUM(montant < 0) AS nb_negatifs,
+       SUM(montant > 500) AS nb_sup_500
+FROM locations;
+-- Résultat : 7 négatifs, 3 supérieurs à 500
+
+SELECT id_location, montant
+FROM locations
+WHERE montant < 0 OR montant > 500
+ORDER BY montant
+LIMIT 6;
+-- Exemple A15 : id 1977 (-34.12) ; aussi 2024 (-26.76) et 1536 (-12.46)
+
+SELECT id_location, montant
+FROM

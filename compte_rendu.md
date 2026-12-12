@@ -58,3 +58,11 @@ La base n'a aucune clé étrangère, donc rien n'empêche une référence vers u
 Aucune de ces clés n'est NULL : ce sont de vraies références cassées, pas des valeurs manquantes.
 
 Anomalies : A11 (7 clients sans agence valide), A12 (11 locations sans client valide) et A13 (6 locations sans vélo valide).
+
+Q7 · Cohérence et validité des locations
+
+Cohérence des dates. Les dates de début et de fin ont toutes le même format (AAAA-MM-JJ hh:mm:ss), la comparaison est donc fiable. 8 locations se terminent avant d'avoir commencé (ex. location 425 : début le 29/05/2025, fin le 27/05/2025).
+
+Montants. Le minimum est -34.12 €, le maximum 9999.99 € et la moyenne 25.86 €. Ces valeurs sont suspectes : un montant de location ne peut pas être négatif, et 9999.99 ressemble à une valeur saisie par défaut, qui tire la moyenne vers le haut. On compte 7 montants négatifs (ex. location 1977 : -34.12) et 3 montants supérieurs à 500 € (ex. location 2562 : 9999.99, puis 4800.00 et 1250.00).
+
+Anomalies : A14 (8 locations avec une fin avant le début), A15 (7 montants négatifs) et A16 (3 montants supérieurs à 500 €).
