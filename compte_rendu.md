@@ -76,3 +76,11 @@ Par ailleurs, 5 locations ont une date de fin mais pas de montant (ex. location 
 Pour la migration : si la cible impose NOT NULL sur date_fin ou montant, ces 25 locations seraient rejetées. Elles doivent être corrigées (clôture, calcul du montant) ou explicitement conservées comme cas particuliers avant la migration.
 
 Anomalies : A17 (5 locations terminées sans montant) et A18 (20 locations jamais clôturées).
+
+## Q9 · Encodage
+
+10 noms de clients contiennent des séquences étranges comme Ã© (ex. client 27 : FrÃ©dÃ©rique au lieu de Frédérique, client 161 : NoÃ«l au lieu de Noël). Seul le champ nom est concerné, les prénoms sont corrects.
+
+Ces séquences viennent d'un texte encodé en UTF-8 puis relu comme du Latin-1 (mojibake) : un caractère accentué occupe 2 octets en UTF-8, et chacun est affiché comme un caractère distinct. Cela se produit typiquement lors d'un import CSV avec le mauvais encodage.
+
+Anomalie : A19 (10 clients avec un nom mal encodé).

@@ -323,3 +323,18 @@ SELECT MAX(date_debut) AS derniere_location FROM locations;
 SELECT id_location, date_debut FROM locations
 WHERE date_fin IS NULL ORDER BY date_debut LIMIT 3;
 -- Exemple A18 : id ??? (début ???)
+
+-- =====================================================
+-- Q9 : encodage des noms de clients
+-- =====================================================
+SELECT id_client, nom, prenom
+FROM clients
+WHERE nom LIKE '%Ã%' OR prenom LIKE '%Ã%'
+LIMIT 10;
+-- Résultat : 10 lignes, seul le nom est touché (ex. FrÃ©dÃ©rique, NoÃ«l, LefÃ¨vre)
+-- Exemple A19 : id 27 (FrÃ©dÃ©rique), aussi 125 (BÃ©rÃ©nice) et 161 (NoÃ«l)
+
+SELECT COUNT(*) AS nb_clients_mal_encodes
+FROM clients
+WHERE nom LIKE '%Ã%' OR prenom LIKE '%Ã%';
+-- Résultat : 10

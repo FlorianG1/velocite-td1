@@ -20,3 +20,4 @@
 | A16 | locations.montant | validité | Montant supérieur à 500 € | 3 | id 2562 : 9999.99 | majeur |
 | A17 | locations.montant | complétude | Location terminée (date_fin renseignée) sans montant | 5 | id 1689 : fin 2024-05-10, montant NULL | majeur |
 | A18 | locations.date_fin | cohérence | Location jamais clôturée : sans date de fin ni montant, ouverte depuis plus de 50 jours à la date d'extraction | 20 | id ??? : début ???, fin NULL | majeur |
+| A19 | clients.nom | conformité | Nom mal encodé (UTF-8 lu comme Latin-1, ex. Ã©) | 10 | id 27 : FrÃ©dÃ©rique | mineur |

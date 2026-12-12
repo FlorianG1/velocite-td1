@@ -25,3 +25,5 @@
 - Q7 : dates homogènes (19 caractères) ; 8 locations finissent avant de commencer (A14) ; montants : 7 négatifs (A15), 3 supérieurs à 500 dont un max à 9999.99 (A16).
 
 - Q8 : 20 locations sans fin ni montant, démarrées entre 2024-01-05 et 2025-11-10 alors que la dernière location de la base date du 2025-12-30 : jamais clôturées → A18. 5 locations terminées sans montant → A17.
+
+- Q9 : 10 noms mal encodés (mojibake UTF-8 lu en Latin-1, ex. FrÃ©dÃ©rique) → A19. Seul le champ nom est touché.
