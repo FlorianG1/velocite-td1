@@ -96,3 +96,9 @@ Anomalies : A20 (3 naissances avant 1900), A21 (3 naissances dans le futur) et A
 ## Partie 2.1 · Règles fournies
 
 Le script exécute les 2 règles fournies sur la base legacy : CLI_NOM_MANQUANT (majeur) trouve 5 anomalies et LOC_CLIENT_ORPHELIN (bloquant) en trouve 11. Ces nombres correspondent à A01 et A12 de la fiche d'anomalies. Le code retour vaut 1 : au moins une règle est en échec, dont une bloquante. Ce code non nul permet d'arrêter automatiquement une migration à blanc tant que la qualité n'est pas satisfaisante.
+
+## Partie 2.2 · Règles de qualité
+
+12 règles ont été ajoutées à rules/regles_qualite.yml (14 avec les 2 règles fournies), couvrant les 6 dimensions : complétude (CLI_NOM_MANQUANT), unicité (CLI_EMAIL_DOUBLON, VEL_SERIE_DOUBLON), validité (CLI_EMAIL_INVALIDE, LOC_MONTANT_ABERRANT, CLI_NAISSANCE_IMPOSSIBLE), cohérence (LOC_FIN_AVANT_DEBUT, LOC_NON_CLOTUREE), intégrité (LOC_CLIENT_ORPHELIN, CLI_AGENCE_ORPHELIN, LOC_VELO_ORPHELIN) et conformité (CLI_DATE_INSCRIPTION_FORMAT, VEL_TYPE_HORS_REFERENTIEL, CLI_NOM_ENCODAGE). Les requêtes n'utilisent que du SQL portable (LIKE, TRIM, LOWER, jointures), compatible MySQL et SQLite.
+
+Les anomalies de la fiche non couvertes par une règle sont A07 (emails avec espaces), A08 et A09 (formats de téléphone) et A17 (locations terminées sans montant).

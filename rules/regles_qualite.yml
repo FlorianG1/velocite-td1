@@ -29,3 +29,106 @@ regles:
       WHERE c.id_client IS NULL
 
   # --- Vos règles ci-dessous ---
+
+  - id: CLI_EMAIL_DOUBLON
+    table: clients
+    dimension: unicité
+    severite: majeur
+    description: Même adresse email utilisée par plusieurs clients, à la casse et aux espaces près
+    sql: >-
+      SELECT COUNT(*) FROM (
+      SELECT LOWER(TRIM(email)) AS e FROM clients
+      GROUP BY LOWER(TRIM(email)) HAVING COUNT(*) > 1
+      ) d
+
+  - id: VEL_SERIE_DOUBLON
+    table: velos
+    dimension: unicité
+    severite: majeur
+    description: Numéro de série porté par plusieurs vélos
+    sql: >-
+      SELECT COUNT(*) FROM (
+      SELECT numero_serie FROM velos
+      GROUP BY numero_serie HAVING COUNT(*) > 1
+      ) d
+
+  - id: CLI_EMAIL_INVALIDE
+    table: clients
+    dimension: validité
+    severite: majeur
+    description: Email sans structure minimale x@y.z, le client ne peut pas être contacté
+    sql: SELECT COUNT(*) FROM clients WHERE email NOT LIKE '%_@_%._%'
+
+  - id: LOC_MONTANT_ABERRANT
+    table: locations
+    dimension: validité
+    severite: majeur
+    description: Montant de location négatif ou supérieur à 500 euros
+    sql: SELECT COUNT(*) FROM locations WHERE montant < 0 OR montant > 500
+
+  - id: CLI_NAISSANCE_IMPOSSIBLE
+    table: clients
+    dimension: validité
+    severite: majeur
+    description: Date de naissance avant 1900 ou postérieure à la date d'extraction (30/12/2025)
+    sql: >-
+      SELECT COUNT(*) FROM clients
+      WHERE date_naissance < '1900-01-01' OR date_naissance > '2025-12-30'
+
+  - id: LOC_FIN_AVANT_DEBUT
+    table: locations
+    dimension: cohérence
+    severite: majeur
+    description: Location qui se termine avant d'avoir commencé
+    sql: SELECT COUNT(*) FROM locations WHERE date_fin IS NOT NULL AND date_fin < date_debut
+
+  - id: LOC_NON_CLOTUREE
+    table: locations
+    dimension: cohérence
+    severite: majeur
+    description: Location sans date de fin ni montant alors que la base s'arrête au 30/12/2025
+    sql: SELECT COUNT(*) FROM locations WHERE date_fin IS NULL AND montant IS NULL
+
+  - id: CLI_AGENCE_ORPHELIN
+    table: clients
+    dimension: intégrité
+    severite: bloquant
+    description: Client rattaché à une agence inexistante
+    sql: >-
+      SELECT COUNT(*) FROM clients c
+      LEFT JOIN agences a ON a.id_agence = c.id_agence
+      WHERE c.id_agence IS NOT NULL AND a.id_agence IS NULL
+
+  - id: LOC_VELO_ORPHELIN
+    table: locations
+    dimension: intégrité
+    severite: bloquant
+    description: Location rattachée à un vélo inexistant
+    sql: >-
+      SELECT COUNT(*) FROM locations l
+      LEFT JOIN velos v ON v.id_velo = l.id_velo
+      WHERE l.id_velo IS NOT NULL AND v.id_velo IS NULL
+
+  - id: CLI_DATE_INSCRIPTION_FORMAT
+    table: clients
+    dimension: conformité
+    severite: majeur
+    description: Date d'inscription qui n'est pas au format AAAA-MM-JJ
+    sql: SELECT COUNT(*) FROM clients WHERE date_inscription NOT LIKE '____-__-__'
+
+  - id: VEL_TYPE_HORS_REFERENTIEL
+    table: velos
+    dimension: conformité
+    severite: majeur
+    description: Type de vélo différent de classique, electrique ou cargo
+    sql: >-
+      SELECT COUNT(*) FROM velos
+      WHERE type_velo IS NULL
+      OR type_velo NOT IN ('classique', 'electrique', 'cargo')
+
+  - id: CLI_NOM_ENCODAGE
+    table: clients
+    dimension: conformité
+    severite: mineur
+    description: Nom contenant des caractères mal encodés
+    sql: SELECT COUNT(*) FROM clients WHERE nom LIKE '%Ã%'

@@ -31,3 +31,5 @@
 - Q10 : 3 naissances avant 1900 (A20), 3 naissances dans le futur (A21), 4 numéros de série en double (A22). Erreur de copier-coller (mot « sql » collé dans une requête) corrigée.
 
 - Partie 2.1 : script lancé sur la base legacy. CLI_NOM_MANQUANT = 5 (A01), LOC_CLIENT_ORPHELIN = 11 (A12). Code retour = 1 (règles KO). Rapport généré dans reports/rapport_qualite.md.
+
+- Partie 2.2 : 12 règles écrites (14 au total). Erreur YAML au premier lancement (code retour 2) : un tiret mal indenté (4 espaces au lieu de 2), corrigée.
