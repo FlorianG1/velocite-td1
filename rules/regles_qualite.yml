@@ -30,6 +30,20 @@ regles:
 
   # --- Vos règles ci-dessous ---
 
+  - id: CLI_PRENOM_MANQUANT
+    table: clients
+    dimension: complétude
+    severite: majeur
+    description: Prénom du client absent (NULL ou vide)
+    sql: SELECT COUNT(*) FROM clients WHERE prenom IS NULL OR TRIM(prenom) = ''
+
+  - id: LOC_TERMINEE_SANS_MONTANT
+    table: locations
+    dimension: complétude
+    severite: majeur
+    description: Location terminée (date de fin renseignée) mais jamais facturée
+    sql: SELECT COUNT(*) FROM locations WHERE date_fin IS NOT NULL AND montant IS NULL
+
   - id: CLI_EMAIL_DOUBLON
     table: clients
     dimension: unicité
@@ -130,5 +144,21 @@ regles:
     table: clients
     dimension: conformité
     severite: mineur
-    description: Nom contenant des caractères mal encodés
+    description: Nom contenant des caractères mal encodés (UTF-8 lu comme Latin-1)
     sql: SELECT COUNT(*) FROM clients WHERE nom LIKE '%Ã%'
+
+  - id: CLI_EMAIL_ESPACES
+    table: clients
+    dimension: conformité
+    severite: mineur
+    description: Email avec des espaces parasites avant ou après l'adresse
+    sql: SELECT COUNT(*) FROM clients WHERE LENGTH(email) <> LENGTH(TRIM(email))
+
+  - id: CLI_TELEPHONE_FORMAT
+    table: clients
+    dimension: conformité
+    severite: mineur
+    description: Téléphone qui n'est pas composé de 10 chiffres commençant par 0
+    sql: >-
+      SELECT COUNT(*) FROM clients
+      WHERE telephone NOT LIKE '0_________' OR LENGTH(telephone) <> 10
