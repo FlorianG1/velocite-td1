@@ -37,3 +37,13 @@
   - LOC_CLIENT_ORPHELIN (bloquant) : rejetée par la clé étrangère de location.id_client.
   - CLI_NOM_ENCODAGE (mineur) : acceptée sans erreur, la donnée reste fausse.
   - Constat sur Q8 : la contrainte ck_location_montant rejetterait les 5 locations terminées sans montant, mais accepterait les 20 locations non clôturées. Texte de Q8 corrigé dans le compte rendu.
+
+## Partie 3 · Données synthétiques
+- Génération de 50 clients synthétiques (Faker) plus 18 cas aux limites, avec une graine fixe, dans data/clients_synthetiques.csv et data/synthetique.db (SQLite).
+- Règles exécutées sur la table clients uniquement (10 règles) : rapport écrit dans reports/rapport_synthetique.md, code retour 1.
+- 6 cas aux limites détectés : nom vide, nom en espaces seuls, email sans @, téléphone trop long, agence 0 et agence -1.
+- 8 cas sans anomalie qui passent à raison : nom de 100 caractères, accents et caractères spéciaux, emoji, apostrophe, tentative d'injection SQL, email en majuscules, date de naissance 1900-01-01 et 29/02/2000.
+- 4 anomalies réelles non détectées : nom de 101 caractères, email NULL, date de naissance 2003-02-30, date d'inscription dans le futur.
+- Constat : NULL NOT LIKE '...' vaut NULL, donc une règle de validité ne compte pas les NULL, il faut une règle de complétude séparée.
+- Constat : un contrôle de format ne vérifie pas le sens d'une date (2003-02-30), et SQLite ne contrôle pas la longueur d'un VARCHAR, contrairement à MySQL et PostgreSQL.
+- Tests à poursuivre : règles pour l'email manquant, la longueur du nom, les dates inexistantes et la date d'inscription future.
