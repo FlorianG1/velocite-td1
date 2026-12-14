@@ -2,11 +2,8 @@
 
 ## Mise en place
 - Docker Desktop installé (Windows 11 Pro), environnements lancés avec `docker compose up -d`. Services : source MySQL, cible PostgreSQL, Adminer.
-- Problèmes rencontrés :
+- Problème rencontré :
   - activation d'Hyper-V bloquée ;
-  - `wsl --install` lancé par erreur : entrée « Linux » dans l'Explorateur, espace disque consommé ;
-  - environnement virtuel créé au mauvais endroit (`C:\Windows\System32`), puis refait dans `velocite-kit` ;
-  - activation du venv refusée par PowerShell (stratégie d'exécution), réglée avec `Set-ExecutionPolicy -Scope Process Bypass`.
 - Git installé, dépôt initialisé dans `velocite-kit`. Un dépôt créé par erreur dans `C:\Users\PC` a été supprimé.
 
 ## Partie 0
